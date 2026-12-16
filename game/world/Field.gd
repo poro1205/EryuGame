@@ -70,6 +70,7 @@ func init():
 		obj.cast_shadow=0 if label=="Water" else 2
 		add_child(obj)
 	file.close()
+	bake_routes()
 	radial=falloff(.45)
 	halo=falloff(.18)
 	set_lighting()
@@ -263,3 +264,61 @@ func relics():
 	m.emission=Color(.12,.29,.62)
 	crystals.material_override=m
 	add_child(crystals)
+
+# Ground-plane collision radii include clearance for the character's feet.
+func free_at(p:Vector2,air=false):
+	if absf(p.x)>7.88 or p.y< -5.7 or p.y>8.7: return false
+	if air: return true
+	if p.y>3.55 and p.y<6.85 and absf(p.x-3.82)>1.01: return false
+	for b in blocks:
+		if p.distance_squared_to(Vector2(b.x,b.y))<b.z*b.z:return false
+	return true
+
+func slide(p:Vector2,by:Vector2,air=false):
+	var n=maxi(1,ceili(by.length()/.09))
+	var d=by/n
+	for j in n:
+		if free_at(p+d,air): p+=d
+		else:
+			if free_at(p+Vector2(d.x,0),air): p.x+=d.x
+			if free_at(p+Vector2(0,d.y),air): p.y+=d.y
+	return p
+
+var graph=AStarGrid2D.new()
+func bake_routes():
+	graph.region=Rect2i(-31,-22,63,57)
+	graph.cell_size=Vector2(.25,.25)
+	graph.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	graph.update()
+	for x in range(-31,32):
+		for y in range(-22,35):
+			if !free_at(Vector2(x,y)*.25): graph.set_point_solid(Vector2i(x,y))
+
+func waypoint(v):
+	var id=Vector2i((v*4.).round())
+	for delta in [Vector2i.ZERO,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.UP,Vector2i(-1,1),Vector2i(1,1),Vector2i(-1,-1),Vector2i(1,-1)]:
+		if graph.is_in_boundsv(id+delta) and !graph.is_point_solid(id+delta):
+			return id+delta
+	return null
+
+func guide(a,goal:Vector2):
+	if a.role==3:return a.pos.direction_to(goal)
+	var distance=a.pos.distance_to(goal)
+	if distance<.25:return a.pos.direction_to(goal)
+	if a.route_timer<=0 or a.goal.distance_squared_to(goal)>.25:
+		a.goal=goal
+		a.route_timer=.26
+		a.path.clear()
+		var from=waypoint(a.pos)
+		var to=waypoint(goal)
+		if from!=null and to!=null:a.path=graph.get_point_path(from,to)
+		if a.path.size()>0:a.path.remove_at(0)
+	while !a.path.is_empty() and a.pos.distance_to(a.path[0])<.16:
+		a.path.remove_at(0)
+	var target=goal if a.path.size()<2 else a.path[0]
+	var d=a.pos.direction_to(target)
+	if free_at(a.pos+d*.11):return d
+	for angle in [.52,-.52,1.,-1.,1.49,-1.49]:
+		var side=d.rotated(angle)
+		if free_at(a.pos+side*.12):return side
+	return d
