@@ -6,6 +6,20 @@
 
 **解压整个 ZIP，双击 Wisteria.exe。** 同目录的 Wisteria.pck 是游戏数据，请一起保留。试玩不需要安装 Unity 或 Godot。工程位于新的 `godot-v6.0` 分支，原 `master`、`v5.1`、`v6.0` 各自保留。
 
+## 战斗实录
+
+[**播放或下载 7.2 秒连续战斗视频**](https://github.com/poro1205/EryuGame/raw/refs/heads/godot-v6.0/evidence/Combat.mp4) · [八方向移动](https://github.com/poro1205/EryuGame/raw/refs/heads/godot-v6.0/evidence/Traversal.mp4) · [录制日志](evidence/Win64-Combat.txt)
+
+视频直接来自 ZIP 内同一份 Win64 程序在 Wine 中的 Godot Movie Maker 输出。1600×900、每秒 60 个固定时间步。每段使用独立预设站位和一次自动施法，敌人移动、协攻、伤害、受击与死亡均由游戏计算。原始视频有 433 帧，去掉结束检查的最后一帧，保留 432 帧。耗时 4 分 51 秒生成，不代表游戏可以实时运行在 60 FPS。
+
+| 片段 | 起点 | 直接命中数 | 查看单帧 |
+|---|---:|---:|---|
+| 普攻 | 0 秒 | 1 | [挥剑](evidence/Sword.png) |
+| Q 烈焰弧斩 | 2.4 秒 | 3 | [火弧](evidence/Arc.png) |
+| E 爆炎术 | 4.8 秒 | 2 | [爆炎](evidence/Eruption.png) |
+
+![烈焰弧斩游戏实录，Win64 程序由 Wine 启动](evidence/Arc.png)
+
 ![Win64 游戏开场，Wine 运行截图](evidence/Win64-Wine.png)
 
 ## 运行状态

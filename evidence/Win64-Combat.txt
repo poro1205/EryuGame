@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+ERROR: CreateDispatcherQueueController failed with error 0x80004001.
+   at: create_queue (platform/windows/winrt_utils.cpp:328)
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+WARNING: Failed to get SDR white level for adapterId: 0x00000000000003F4, id: 0
+   at: _get_sdr_white_level_for_hmonitor (platform/windows/display_server_windows.cpp:1821)
+Movie Maker mode enabled, recording movie in 1600×900 @ 60 FPS...
+Shot 0: 1 direct hits, defeats [0, 0], expected hits 1
+Shot 1: 3 direct hits, defeats [1, 1], expected hits 3
+Shot 2: 2 direct hits, defeats [1, 1], expected hits 2
+CAPTURE PASS, 432 frames
+--------------------------------------------------------------------------------
+Done recording movie at path: Z:/tmp/raw6g/WinCombat.avi
+433 frames at 60 FPS (movie length: 00:00:07:13), recorded in 00:04:51 (2% of real-time speed).
+CPU render time: 1.01 seconds (average: 2.33 ms/frame)
+GPU render time: 241.85 seconds (average: 558.54 ms/frame)
+Encoding time: 16.38 seconds (average: 37.84 ms/frame)
+--------------------------------------------------------------------------------
