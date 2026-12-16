@@ -1,4 +1,4 @@
-"""Author a Y-up Unity mesh bank and a matching obstacle map. Units are metres.
+"""Author the Wisteria forest mesh bank and a matching obstacle map. Units are metres.
 Internal modelling coordinates use X east, Y north, Z elevation.
 No external geometry libraries or game-engine dependencies.
 """

@@ -1,7 +1,9 @@
 extends Control
+const FIELD=preload("res://world/Field.gd")
 const FONT=preload("res://ui/WisteriaSC.otf")
 const ICONS=preload("res://art/Icons.png")
-const FIELD=preload("res://world/Field.gd")
+const GROVE=preload("res://art/Grove.png")
+const MEADOW=preload("res://art/Meadow.png")
 const GOLD=Color("e3be78")
 const PALE=Color("ffebbb")
 const WHITE=Color("fffbef")
@@ -101,14 +103,29 @@ func map_at(r,large=false):
 	var a=Rect2(r.position+Vector2(10,10),r.size-Vector2(20,45))
 	draw_rect(a,Color("132931f5"))
 	var width=a.size.x
+	draw_texture_rect(MEADOW,a,false,Color(.53,.72,.96,.47))
+	var river=pin(a,Vector2(-8.9,6.85))
+	var bank1=PackedVector2Array()
+	var bank2=PackedVector2Array()
+	for i in 47:
+		var v=river+Vector2(i*width/46.,0.)
+		bank1.append(v+Vector2.DOWN*width*(.011*sin(.87*i)+.006*cos(2.8*i)))
+		bank2.append(v+Vector2.DOWN*(a.size.y*.205+width*(.012*cos(i*.59)+.006*cos(i*3.))))
+	var bed=bank2.duplicate()
+	bed.reverse()
+	draw_colored_polygon(bank1+bed,Color("1e4968"))
+	draw_polyline(bank1,Color("57939a"),1.2,true)
+	draw_polyline(bank2,Color("57939a"),1.2,true)
+	for i in 16:
+		var v=river+Vector2(width*(.038+.059*i),a.size.y*(.095+.059*cos(7.*i)))
+		line(v,v+Vector2.RIGHT*width*.021,Color("78becc85"))
+	var crop=GROVE.get_size()/3.
 	for b in ornaments:
 		var spot=pin(a,Vector2(b.x,b.y))
-		draw_circle(spot,width*.036,Color("254341"))
-		draw_circle(spot+Vector2(-2,-2),width*.021,Color("386053"))
-		draw_circle(spot+Vector2(1,1),width*.014,Color("665a87"))
-	var river=pin(a,Vector2(-8.9,6.85))
-	draw_rect(Rect2(river,Vector2(width,a.size.y*.205)),Color("20466d"))
-	for p in [river.y,river.y+a.size.y*.205]:line(Vector2(river.x,p),Vector2(river.x+width,p),Color("3d7080"))
+		var extent=width*(.093 if b.z>.33 else .067)
+		var id=posmod(int(b.x*10),3)
+		var source=Rect2(Vector2(crop.x*id,0),crop)
+		draw_texture_rect_region(GROVE,Rect2(spot-Vector2.ONE*extent*.5,Vector2.ONE*extent),source,Color(.7,.9,.95,.78))
 	var path=PackedVector2Array()
 	for node in route:path.append(pin(a,node))
 	draw_polyline(path,Color("514947"),width*.081,true)
@@ -129,8 +146,12 @@ func map_at(r,large=false):
 	if large:
 		text("遗迹",pin(a,Vector2(2.22,8.63)).x-94,a.position.y+12,100,18,PALE)
 		text("石桥",pin(a,Vector2(5.,5.)).x,river.y+27,90,17,PALE)
-		text("玩家      灵狐      敌人",a.position.x+4,a.end.y-38,236,17,WHITE)
-		for i in 3:gem(a.position+Vector2(27+71*i,a.size.y-27),5,[Color("83fffb"),GOLD,Color("ff666b")][i])
+		var corner=Vector2(a.position.x+12,a.end.y-43)
+		draw_rect(Rect2(corner,Vector2(237,34)),BASE)
+		for i in 3:
+			var v=corner+Vector2(16+76*i,17)
+			gem(v,5,[Color("83fffb"),GOLD,Color("ff666b")][i])
+			text(["玩家","灵狐","敌人"][i],v.x+10,v.y-11,44,16)
 	text(MAP_NAME,r.position.x,r.end.y-31,r.size.x,17,PALE)
 
 func hotbar():

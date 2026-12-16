@@ -9,9 +9,9 @@ func exercise():
 	var total=0
 	for i in 8:
 		a.heading=Vector2.RIGHT.rotated(i*PI/4.)
-		for s in [0,1,2,3,4]:
+		for s in [0,1,2,3,4,5]:
 			a.state=mini(s,3)
-			a.skill=int(s==4)
+			a.skill=maxi(0,s-3)
 			var frames={}
 			for f in 60:
 				a.clock=f/60.*(a.duration() if s>=3 else .8)
@@ -20,7 +20,7 @@ func exercise():
 				assert(a.frame<a.db.cells[a.sheet].size())
 				assert(a.body.flip_h==(i in [3,4,5]))
 				total+=1
-			assert(frames.size()==4)
+			assert(frames.size()==[4,4,4,4,6,5][s])
 	var b=demo.actors[1]
 	var goal=Vector2(3.82,7.52)
 	for i in 400:

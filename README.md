@@ -1,4 +1,42 @@
-# Wisteria Fantasy ARPG · Godot 4.8
+# Wisteria Fantasy ARPG · 紫藤花森林
+
+**Godot 4.8 Stable | Windows x64 | V6.0**
+
+[下载 Windows 试玩版 ZIP](https://github.com/poro1205/EryuGame/raw/refs/heads/godot-v6.0/downloads/Wisteria-Godot6-Win64.zip) · [操作说明](docs/打开试玩版.txt) · [Godot 源工程](game) · [M01 实机镜头](evidence/M01.mp4)
+
+**解压整个 ZIP，双击 Wisteria.exe。** 同目录的 Wisteria.pck 是游戏数据，请一起保留。试玩不需要安装 Unity 或 Godot。工程位于新的 `godot-v6.0` 分支，原 `master`、`v5.1`、`v6.0` 各自保留。
+
+![Win64 游戏开场，Wine 运行截图](evidence/Win64-Wine.png)
+
+## 运行状态
+
+Win64 发布程序已在 Linux + Wine 10 上以 1600×900 运行，另以 Linux 原生发布程序验证 1280×720 的适配。图形窗口检查两边各通过 26 项。**尚未在原生 Windows 电脑验证。** 本机无硬件 GPU，使用 llvmpipe。Win64 在 Wine 下平均 2.84 FPS，Linux 版平均 2.26 FPS，均未达到 60 FPS 目标。固定步长录像与性能测试分开进行。
+
+## 操作
+
+| 输入 | 效果 |
+|---|---|
+| WASD 或方向键 | 八方向跑动，按住 Shift 改为步行 |
+| 左键 / 空格 | 朝指针挥剑，按住左键连击 |
+| Q | 朝指针方向施放烈焰弧斩 |
+| E | 在鼠标指向的地面施放爆炎术 |
+| 1 | 恢复 140 HP，初始 4 瓶 |
+| B、P、M | 查看背包、宠物和地图 |
+| Esc、R | 关闭面板、重开战斗 |
+
+底栏可点击，点击攻击图标时默认瞄准面前 1.7 米。按键 E 可精确选点。战斗会在开场时自动开始，清场后 2 秒刷新下一波。狐狸倒下 8 秒后可重新加入。没有另设任务、装备或存档系统。
+
+## 从工程启动
+
+用 Godot 4.8 Stable 导入 `game/project.godot`，首次导入等待纹理和字体处理完成，按 F5。场景在运行时读取 `game/art/Hollow.bytes` 并创建网格、角色和相机。命令行示例假定 godot 指向 4.8 Stable。在安装对应的导出模板后可从仓库根目录执行以下命令。
+
+```bash
+godot --headless --path game --import
+godot --path game
+mkdir -p build
+godot --headless --path game --export-release Windows ../build/Wisteria.exe
+python3 tools/package.py build
+```
 
 独立的 Godot 4.8 Stable 工程，入口为 [game/project.godot](game/project.godot)。本分支沿用项目自有的紫藤森林原画、网格、切片和技能图集，在 Godot 中重新实现渲染和玩法。
 

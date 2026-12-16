@@ -1,0 +1,36 @@
+紫藤花森林 · 神秘遗迹
+Wisteria Fantasy ARPG    V6.0    Godot 4.8 Stable    Windows x64
+
+一、启动
+
+请先将 ZIP 中的整个文件夹解压到本地，再双击 Wisteria.exe。
+Wisteria.exe 和 Wisteria.pck 需要放在同一目录。正常游玩无需 Unity、Godot 编辑器或网络。
+默认是 1600×900 窗口，使用 Forward+ 渲染。窗口可以拖动缩放。
+显卡驱动缺少 Vulkan 支持时可用 Compatibility.cmd 尝试 OpenGL 兼容模式。光照和粒子可能有差异。
+
+二、操作
+
+WASD 或方向键    朝八方向跑动
+按住 Shift 移动    步行
+鼠标左键或空格    向指针方向挥剑，按住左键可连击
+Q    烈焰弧斩，瞄准敌人方向，消耗 18 MP
+E    爆炎术，以鼠标指向的地面为中心，消耗 30 MP
+1    使用恢复药水，初始 4 瓶，每瓶恢复 140 HP
+B    背包和药水数量
+P    灵狐状态
+M    展开地图
+Esc  关闭面板
+R    重开战斗
+
+开场即进入实时战斗。可先对准右侧的藤纹蛙释放 Q，再把鼠标指向聚集的敌人按 E。
+灵狐会主动援助。全部敌人倒下后会出现下一波。面板打开时战斗继续。
+
+三、复测
+
+双击 Verify.cmd 可以在本机执行按键、面板、技能和性能检查。
+运行期间保持窗口可见，请不要手动操作。日志保存在程序旁的 checks.txt 和 performance.txt。
+两次检查结束后程序会自动退出。测试窗口需能写入所在文件夹。
+
+本发布包通过 Linux 上的 Wine 兼容层运行。尚未在原生 Windows 电脑上验证，
+也尚未确认目标显卡能否达到 60 FPS。游戏目前没有音频、存档或剧情任务。
+已知问题和实机录屏请见 https://github.com/poro1205/EryuGame/tree/godot-v6.0

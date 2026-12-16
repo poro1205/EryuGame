@@ -40,6 +40,12 @@ func _ready():
 		canvas.add_child(hud)
 		hud.setup(self)
 
+	var args=OS.get_cmdline_user_args()
+	if "controls" in args or "performance" in args:
+		var probe=preload("res://tests/PlayerProbe.gd").new()
+		add_child(probe)
+		probe.begin(self,"performance" in args)
+
 func reset(full=true):
 	if sim:sim.dispose()
 	panel=-1

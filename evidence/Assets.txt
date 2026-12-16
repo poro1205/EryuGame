@@ -1,0 +1,20 @@
+East 16 distinct in-bounds nonempty cells
+South 16 distinct in-bounds nonempty cells
+Southeast 16 distinct in-bounds nonempty cells
+Northeast 16 distinct in-bounds nonempty cells
+North 16 distinct in-bounds nonempty cells
+Fall 16 distinct in-bounds nonempty cells
+Kitsune 16 distinct in-bounds nonempty cells
+Gilded 16 distinct in-bounds nonempty cells
+Bloom 16 distinct in-bounds nonempty cells
+Stride 20 distinct in-bounds nonempty cells
+Rally 16 distinct in-bounds nonempty cells
+cut 16 distinct in-bounds nonempty cells
+arc 24 distinct in-bounds nonempty cells
+sigil 16 distinct in-bounds nonempty cells
+eruption 32 distinct in-bounds nonempty cells
+impact 12 distinct in-bounds nonempty cells
+ignite 16 distinct in-bounds nonempty cells
+296 cells in 17 animation sheets + 4 environment and HUD sheets
+14 surfaces, 106846 vertices, 114707 triangles, 46 obstacles
+HUD glyph coverage OK

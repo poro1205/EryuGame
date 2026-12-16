@@ -146,7 +146,15 @@ func render():
 			if role==3:lift-=.21*sin(PI*phase)
 		else:row=3
 		if state==DOWN:lift=lift*(1.-smoothstep(.02,.44,clock))+.24*sin(PI*minf(clock/.49,1.))
-	pose(key,row*4+clampi(int(phase*4),0,3),mirror,lift,delta)
+	var index=row*4+clampi(int(phase*4),0,3)
+	if role==0 and state==STRIKE and skill>0:
+		# Contact must coincide with a fully extended blade, even through hit stop.
+		if clock<contact():
+			index=12+mini(2,int(3.*clock/contact()))
+		elif clock<contact()+.135:index=15
+		elif skill==1 and clock<.56:index=10
+		else:index=11
+	pose(key,index,mirror,lift,delta)
 	mat.set_shader_parameter("blink",clampf(flash/.14,0.,1.))
 	var fade=smoothstep(.72,1.09,clock) if state==DOWN and role!=0 else 0.
 	mat.set_shader_parameter("dissolve",fade)
