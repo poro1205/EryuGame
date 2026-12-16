@@ -1,0 +1,6 @@
+14 sections, 106846 vertices, 114707 triangles, 46 obstacles
+Companion after crossing: <3.154055, 6.859424>
+Cut: 144 frames, 1 direct hits, effect ended.
+Arc: 144 frames, 3 direct hits, effect ended.
+Flame: 144 frames, 2 direct hits, effect ended.
+341 checks passed. 36000 simulation steps in 134 ms, 852 actions. CPU logic only, no Unity, no graphics.
