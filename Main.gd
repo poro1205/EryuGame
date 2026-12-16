@@ -1,5 +1,7 @@
 extends Node2D
 
+const Combat = preload("res://CombatArt.gd")
+var combat = Combat.new(self)
 const MID = Vector2(640,360)
 const ISO = Vector2(1,.65)
 const LO = Vector2(340,280)
@@ -7,8 +9,8 @@ const HI = Vector2(1550,855)
 const KEYS = [KEY_SPACE,KEY_Q,KEY_E,KEY_1,KEY_B,KEY_P,KEY_M]
 const TIMES = [.48,2.6,4.2,5.]
 const FRAMES = [
-	[[0,1,2,1],[1,3,2,0],[3,4,5,0],[6,6,0,0],[6,7,7,7]],
-	[[8,9,10,11],[11,10,9,8],[12,13,13,12],[14,14,9,8],[14,15,15,15]]
+	[[0,1,2,1],[1,3,2,0],[3,4,5,0]],
+	[[8,9,10,11],[11,10,9,8],[12,13,13,12]]
 ]
 var sheets = {}
 var units = []
@@ -59,7 +61,7 @@ func dict_prop(a):
 	return {"k":a[0],"p":Vector2(a[1],a[2]),"h":a[3]}
 
 func spawn(k,p,h):
-	var u={"k":k,"p":p,"hp":h,"maxhp":h,"state":0,"age":0.,"dir":Vector2.DOWN,"cool":0.,"skill":0,"target":p,"struck":false,"flash":0.}
+	var u={"k":k,"p":p,"hp":h,"maxhp":h,"state":0,"age":0.,"dir":Vector2.DOWN,"cool":0.,"skill":0,"target":p,"struck":false,"flash":0.,"knock":Vector2.ZERO,"push":Vector2.ZERO}
 	units.append(u)
 	return u
 
@@ -115,7 +117,7 @@ func attack(u,pos,i):
 	u.struck=false
 	change(u,2)
 	if u==hero and i==2:
-		effect("charge",pos,.46)
+		effect("charge",pos,Combat.CONTACT[2])
 
 func change(u,s):
 	if u.state!=s:
@@ -143,8 +145,11 @@ func damage(u,n,origin):
 	u.hp=max(0,u.hp-n)
 	u.flash=.14
 	effect("number",u.p-Vector2(0,103),.79,Vector2.RIGHT,n)
-	effect("hit",u.p-Vector2(0,44),.28)
-	move_unit(u,origin.direction_to(u.p)*19)
+	var before = u.p
+	u.knock = origin.direction_to(u.p)
+	effect("hit",u.p-Vector2(0,66 if u.k==3 else 44),.28,u.knock)
+	move_unit(u,u.knock*19)
+	u.push = u.p-before
 	if u.hp==0:
 		change(u,4)
 	elif u!=hero or u.state!=2:
@@ -160,14 +165,14 @@ func impact(u):
 		var i=u.skill
 		if i==2:
 			p=u.target
-		effect(["cut","arc","boom"][i],p,[.26,.53,.68][i],u.dir)
+		effect(["cut","arc","boom"][i],p,Combat.TAIL[i],u.dir)
 		shake=[2.,6.,8.][i]
 		for b in units:
 			if b.k<2 or b.hp<=0:
 				continue
 			var facing=((b.p-p)/ISO).normalized().dot((u.dir/ISO).normalized())
 			var dist=distance(b.p,p)
-			if dist<=[162,310,190][i] and (i==2 or facing>.04 or dist<48):
+			if dist<=Combat.REACH[i] and (i==2 or facing>.04 or dist<48):
 				damage(b,[48,104,120][i],p)
 	elif u.k==3:
 		effect("dart",p,.65,u.target-p)
@@ -190,10 +195,9 @@ func update_unit(u,dt):
 			change(u,0)
 		return
 	if u.state==2:
-		var duration=[.46,.56,.84,.8][u.k]
-		if u==hero and u.skill>0:
-			duration=.72
-		if !u.struck and u.age>=duration*(.63 if u.skill==2 else .43):
+		var duration = Combat.SEQUENCE[u.skill] if u==hero else [0.,.56,.84,.8][u.k]
+		var contact = Combat.CONTACT[u.skill] if u==hero else duration*.43
+		if !u.struck and u.age>=contact:
 			u.struck=true
 			if u.k==1 or u.k==2:
 				move_unit(u,u.dir*24)
@@ -252,6 +256,7 @@ func _process(dt):
 		mana=min(100.,mana+dt*6)
 		for i in 4:
 			cd[i]=max(0.,cd[i]-dt)
+		var old_fx_count = fx.size()
 		for u in units.duplicate():
 			update_unit(u,dt)
 			if u.k>=2 and u.hp<=0 and u.age>1.1:
@@ -265,7 +270,12 @@ func _process(dt):
 			fox.hp=fox.maxhp
 			fox.p=hero.p
 			change(fox,0)
+		var index = 0
 		for f in fx.duplicate():
+			index+=1
+			# Preserve the contact cel during hit stop. Enemy projectile timing is unchanged.
+			if index>old_fx_count and f.kind in ["cut","arc","boom","hit"]:
+				continue
 			f.life-=dt
 			if f.life<=0:
 				fx.erase(f)
@@ -320,6 +330,13 @@ func bar(p,w,h,t,c):
 func actor(u,p):
 	var k=u.k
 	var s=u.state
+	var tint = Color(2.5,1.7,1) if u.flash>0 else Color.WHITE
+	if u==hero and s==2:
+		combat.knight(u,p,tint)
+		return
+	if k>=2 and s>=3:
+		combat.monster(u,p,tint)
+		return
 	var key=["front","fox","mob","mob"][k]
 	var flip=u.dir.x<0
 	var h=[119.,84.,123.,96.][k]
@@ -330,11 +347,7 @@ func actor(u,p):
 			flip=false
 		else:
 			key="side"
-		if s==2 and u.skill>0:
-			key="front"
 	var speed=[5.,11.,4./[.46,.56,.84,.8][k],9.,6.][s]
-	if k==0 and s==2 and u.skill>0:
-		speed=4./.72
 	var j=int(u.age*speed)
 	j=j%4 if s<2 else mini(j,3)
 	var idx=s*4+j
@@ -347,8 +360,6 @@ func actor(u,p):
 			root.y-=abs(sin(u.age*8))*14
 	elif s>=3:
 		idx=12+(mini(j,1) if s==3 else j)
-	elif k==0 and s==2 and u.skill>0:
-		idx=12+j
 	var color=Color(1,1,1,clampf((1.12-u.age)*2.3,0,1) if s==4 and u!=hero else 1.)
 	if u.flash>0:
 		color.r=2.5
@@ -383,13 +394,19 @@ func _draw():
 		var w=103 if a.k!=1 else 70
 		glow(a.p-cam,Vector2(w*1.4,w*.46),Color(.025,.012,.1,.86))
 	for f in fx:
-		if f.kind=="charge" or f.kind=="boom":
-			tile("items",15,f.p-cam,Vector2(380,247),Color(1,1,1,f.life/f.time if f.kind=="boom" else .9))
+		if f.kind=="charge":
+			combat.seal(f.p-cam,f.time-f.life)
+		elif f.kind=="boom":
+			combat.seal(f.p-cam,Combat.CONTACT[2]+f.time-f.life)
 	for a in ordered:
 		if a.k>=8:
 			scenery(a,a.p-cam)
 		else:
 			actor(a,a.p-cam)
+	if hero.state==2 and hero.skill!=2 and !hero.struck:
+		var lead = hero.age-Combat.CONTACT[hero.skill]
+		if lead >= -Combat.LEAD[hero.skill]:
+			combat.sweep(hero.p-cam,hero.dir,hero.skill,lead)
 	for f in fx:
 		if f.kind!="number":
 			paint_fx(f)
@@ -414,26 +431,13 @@ func paint_fx(f):
 	var r=77.
 	match f.kind:
 		"arc","cut":
-			var big=f.kind=="arc"
-			r=(310 if big else 162)*(.74+.26*sin(minf(t*4,1.57)))
-			var dir=(f.dir/ISO).normalized()
-			glow(p+dir*ISO*r*.56,Vector2(2,1.4)*r,c)
-			var pos=p+dir*ISO*r*.33-Vector2(0,42)
-			var tint=Color(1.4,1.25,.92,a) if big else Color(.9,.87,1.7,a)
-			tile("items",12,pos,Vector2(1.39,1.5)*r,tint,false,dir.angle()+(t-.37)*.82)
-			for j in 86:
-				var ang=dir.angle()+j*.036-1.54
-				var q=p+Vector2.from_angle(ang)*ISO*r*(.74+.24*sin(j*36.)+t*.23)-Vector2(0,32+t*44)
-				draw_line(q,q+Vector2.from_angle(ang+1.18)*13,Color(1,.73,.24,a),2)
+			combat.sweep(p,f.dir,1 if f.kind=="arc" else 0,f.time-f.life)
 			return
 		"charge":
-			glow(p,Vector2(385,235),Color(1,.4,.08,t*.52))
-			r=165*(1-t)
+			return
 		"boom":
-			r=190*(.6+t*.6)
-			glow(p,Vector2(540,362),c)
-			tile("items",13,p-Vector2(0,74),Vector2.ONE*r*2,Color(1,1,1,a))
-			tile("items",14,p-Vector2(0,140+t*65),Vector2(315,400),Color(1,1,1,a))
+			combat.explosion(p,t)
+			return
 		"dart":
 			p+=f.dir*t-Vector2(0,60+sin(t*PI)*55)
 			glow(p,Vector2.ONE*69,Color.MAGENTA)
@@ -443,11 +447,12 @@ func paint_fx(f):
 			p+=f.dir*61-Vector2(0,30)
 			c=Color(.17,.94,1,a) if f.kind=="bite" else Color(.9,.2,.63,a)
 			glow(p,Vector2.ONE*143,c)
-			tile("items",12,p,Vector2.ONE*120,c,false,f.dir.angle())
+			combat.assist(p,f.dir,t,f.kind=="bite")
 		"heal":
 			glow(p,Vector2.ONE*200,Color(.18,1,.5,a))
 		"hit":
-			glow(p,Vector2.ONE*115,Color(1,.8,.34,a))
+			combat.contact(p,f.dir,t)
+			return
 	for j in 34:
 		var d=Vector2.from_angle(j*2.4)
 		var q=p+d*ISO*r*(1. if f.kind=="charge" else t)*(.72+.33*sin(j*7.))-Vector2(0,t*60)
@@ -548,6 +553,7 @@ func check_run():
 			get_viewport().get_texture().get_image().save_png("/tmp/shot%d.png"%ticks)
 	if ticks==169:
 		print("before movement ",hero.state," hp ",hero.hp," fox ",fox.state)
+		var old_fx_count = fx.size()
 		for u in units.duplicate():
 			if u.k>=2:
 				units.erase(u)

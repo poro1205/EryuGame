@@ -1,0 +1,70 @@
+Godot 4.8 Linux release --check
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+frame 4 hp 360 mp 100.0 enemies 5 fox 155
+PASS Q hits three
+PASS cooldown and mana
+frame 36 hp 360 mp 84.80056 enemies 5 fox 155
+PASS E kills frog
+PASS enemy projectile
+PASS potion
+frame 103 hp 360 mp 60.9017800000001 enemies 4 fox 155
+PASS sword damage
+PASS fox approaches
+frame 155 hp 360 mp 65.5027000000001 enemies 5 fox 155
+before movement 0 hp 360 fox 0
+direction (0.0, -1.0) state 1
+PASS ui_up
+direction (-1.0, 0.0) state 1
+PASS ui_left
+direction (0.0, 1.0) state 1
+PASS ui_down
+direction (1.0, 0.0) state 1
+PASS ui_right
+frame 236 hp 0 mp 73.6043200000001 enemies 2 fox 155
+PASS fox assist
+PASS death
+PASS restart
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Combat checks 120 passed, 0 failed
+V5.0
+frames=1028 fps=57.0690227068648 median_ms=15.982 p95_ms=27.019 p99_ms=42.696 max_ms=82.115 peak_fx=11 casts=22
+V5.1
+frames=1016 fps=56.4331703510788 median_ms=16.077 p95_ms=25.732 p99_ms=45.585 max_ms=75.89 peak_fx=12 casts=22
+cut.mp4
+cut cast 0 at 12
+cut monster-state 2-3 at 20
+cut cast 0 at 48
+cut cast 0 at 84
+cut cast 0 at 120
+total casts 4 flags { "2-3": true }
+181 frames at 60 FPS (movie length: 00:00:03:01), recorded in 00:00:09 (33% of real-time speed).
+arc.mp4
+arc cast 1 at 17
+arc monster-state 2-3 at 36
+arc monster-state 3-4 at 36
+arc monster-state 3-3 at 50
+total casts 1 flags { "2-3": true, "3-4": true, "3-3": true }
+152 frames at 60 FPS (movie length: 00:00:02:32), recorded in 00:00:08 (25% of real-time speed).
+boom.mp4
+boom cast 2 at 17
+boom monster-state 2-3 at 45
+boom monster-state 3-4 at 45
+boom monster-state 2-4 at 85
+total casts 1 flags { "2-3": true, "3-4": true, "2-4": true }
+167 frames at 60 FPS (movie length: 00:00:02:47), recorded in 00:00:08 (25% of real-time speed).
+fall.mp4
+fall cast 0 at 17
+fall monster-state 2-3 at 29
+fall monster-state 3-3 at 29
+fall cast 0 at 58
+fall cast 0 at 99
+fall monster-state 3-4 at 126
+fall cast 0 at 140
+fall monster-state 2-4 at 152
+total casts 4 flags { "2-3": true, "3-3": true, "3-4": true, "2-4": true }
+259 frames at 60 FPS (movie length: 00:00:04:19), recorded in 00:00:12 (33% of real-time speed).

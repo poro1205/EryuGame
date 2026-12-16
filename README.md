@@ -1,28 +1,24 @@
-# 紫藤花林 · Twilight Shrine V5.0
+# 紫藤花林 · Wisteria ARPG V5.1
 
-这是单场景战斗试玩版。解压后保持 Wisteria 与同名 .pck 在一起。Windows x64 双击 Wisteria.exe。Linux x86_64 在解压目录执行 chmod +x Wisteria 后运行 ./Wisteria。工程包用 Godot 4.8 stable 导入 project.godot，等待纹理导入，按 F5。选择 Compatibility 渲染器。
+Godot 4.8 stable 单场景战斗 Demo。本分支仅更新攻击动作、技能和战斗反馈。原版见 [master 上的 V5.0](https://github.com/poro1205/EryuGame/tree/master)。
 
-## 操作
+[下载 Windows x64 试玩包](https://github.com/poro1205/EryuGame/raw/refs/heads/v5.1/downloads/Wisteria.zip) · [动画图集](art/combat/) · [开发与测试报告](CombatReport.md)
 
-WASD 或方向键移动。鼠标指向目标，按住左键连续挥剑。Q 朝指针释放烈焰弧斩，消耗 18 MP，冷却 2.6 秒。E 对指针位置释放爆炎术，消耗 30 MP，冷却 4.2 秒。1 回复 140 HP。B、P、M 查看药水、狐狸和地图，Esc 关闭，R 重新开始。点击底栏技能时默认向面朝方向释放。清场后刷新下一波。狐狸倒地 8 秒后恢复。
+## 实机视频
 
-## 开发报告
+| 录屏 | 观察重点 |
+|---|---|
+| [01 普攻 · 右、上、左、下](https://github.com/poro1205/EryuGame/raw/refs/heads/v5.1/recordings/cut.mp4) | 蹬地、抬剑、挥刃、收招和蓝金拖尾 |
+| [02 Q · 烈焰弧斩](https://github.com/poro1205/EryuGame/raw/refs/heads/v5.1/recordings/arc.mp4) | 剑尖聚火、火弧命中三只敌人、余焰碎裂 |
+| [03 E · 爆炎术](https://github.com/poro1205/EryuGame/raw/refs/heads/v5.1/recordings/boom.mp4) | 魔法阵、火柱、外扩震波、烟雾 |
+| [04 藤纹蛙与花翅蜂](https://github.com/poro1205/EryuGame/raw/refs/heads/v5.1/recordings/fall.mp4) | 受击、坠落、翻滚、落地与消散 |
 
-V4 的 Main.gd 通过单幅背景、单姿势 SVG、位移和绘制特效组合战斗。V5 重写主场景和逻辑，替换了全部主体图像。画面以提供的概念图为方向，重新生成日系彩绘资源。1280×720 视口在 1920×1080 战场中跟随角色。地表是 1672×941 绘景，移动和判定采用纵轴压缩至 0.65 的地面坐标。12 个独立景物按落脚点与单位排序，附加碰撞、接触阴影、火把光晕、花瓣和萤光。技能将命中时间、硬直、击退、数字和光效关联，蛙近身突击，蜂发射有飞行时间的弹体。
+录屏位于 [recordings](recordings/)，文件页面右上角的 Download raw file 可保存 MP4。Godot Movie Maker 按 60 帧每秒记录真实场景，使用脚本输入和固定机位起点，未补帧。实际帧率另测。
 
-### 美术与动画替换
+## 启动与操作
 
-art 目录保存原始 PNG。除 forest 外均为 1254×1254 透明图集，约四行四列。Main.gd 的 tile 使用 350 单位归一化切片表处理不规则边界。替换同尺寸图集后按实际留白微调 xs、ys 和 actor 的足点。动画为运行时图集索引，未另存 SpriteFrames。
+- Windows x64 解压试玩包后双击 Windows/Wisteria.exe，保留同目录 Wisteria.pck。Windows 版未签名，未在 Windows 实机运行。
+- 源码用 Godot 4.8 stable 导入 project.godot，等资源导入完成后按 F5。无需编译资源生成器。
+- WASD 或方向键移动。鼠标指向敌人并按住左键连续挥剑。Q 朝鼠标方向释放烈焰弧斩，E 在指针位置释放爆炎术。1 回复 140 HP。B、P、M 查看药水、狐狸和地图，Esc 关闭，R 重新开始。点击底栏技能时沿当前朝向释放。清场后刷新下一波。狐狸倒地 8 秒后恢复。
 
-- front、side、back 对应正面、侧面、背面，前三行各四格依次为待机、跑步、普攻。正面末行为施法，侧面末行为受击与倒地。左向镜像。显示框 119 像素。
-- fox 四行分别是待机、跑步、扑咬、受击倒地，显示框 84 像素。
-- mob 前八格为藤纹蛙，后八格为花翅蜂，显示框 123 和 96 像素。FRAMES 表按待机、移动、攻击、受击、死亡编排。
-- items 前两行是七个图标和头像，第三行是树、柱、火把、发光花石，末行是火弧、爆炸、火柱、法阵。prepare_scenery 仅在运行时调整第三行透明度。
-
-### 验证与未完成项
-
-Godot 4.8 stable 官方 Linux 编辑器与导出模板已核对 SHA-256。工程目录执行 godot --headless -- --check，或 Linux 包执行 ./Wisteria -- --check。测试会控制技能、模拟方向输入、构造独立移动和宠物测试条件、强制致死并重载场景。图形模式在 Linux /tmp 输出截图。工程无头模式及导出 Linux 软件 OpenGL 模式各通过 14 项检查。首次混战移动测试有一次向上断言失败，分离战斗后通过，仍需人工评估硬直与输入手感。Linux 虚拟显示器提示无法设置垂直同步。未做长时间压力、真实显卡帧率、全套鼠标交互和 Windows 实机测试。
-
-- 画面是固定角度 2.5D 绘景。远处桥和神社属于背景，无法进入。底图植被不单独遮挡，局部可与角色重叠。光照为绘制叠加，未做实时投影或法线。单位没有完整寻路，可能卡在柱旁。
-- 生成式图集还存在少量帧间轮廓、脚底和切片边缘跳动。每种怪物仅八个独立姿势，五种状态复用过渡帧，死亡主要为翻倒后淡出。剑士技能共用正面帧，受击和死亡共用侧面序列。攻击方向与手绘剑尖、弧光和伤害边界可能有偏差。需要进一步手绘补帧、校准命中区，尚未达到商业成品验收。
-- 仅一张战斗地图。等级固定，背包和宠物是信息面板，无成长、存档、音频和剧情。界面使用英文缩写。Windows 包未签名。
+保留原版限制。地图是固定角度的分层绘景，远处石桥与神社不可进入，部分植被没有独立遮挡。单位没有完整寻路，可能卡在柱旁。等级固定，背包和宠物为信息面板，无存档、音频或剧情。
