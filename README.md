@@ -12,3 +12,5 @@
 ## M01 视觉验证
 
 [林间初版截图](evidence/FirstLight.png) 来自 Godot 4.8 Forward+ 实际运行。以它为基础调整了火把强度、苔藓、魔法石和阴影精度。使用 Godot 命令行参数 `-- tour` 可观看场景镜头。
+
+[连续实机镜头 M01](evidence/M01.mp4) 使用 1600×900 Forward+ 和固定 24 fps 取帧，全长 7.25 秒。由 Godot Movie Maker 写出并编码为 H.264。该取帧速度与硬件实时帧率无关。
