@@ -2,7 +2,7 @@
 
 **Godot 4.8 Stable | Windows x64 | V6.0**
 
-[下载 Windows 试玩版 ZIP](https://github.com/poro1205/EryuGame/raw/refs/heads/godot-v6.0/downloads/Wisteria-Godot6-Win64.zip) · [操作说明](docs/打开试玩版.txt) · [Godot 源工程](game) · [M01 实机镜头](evidence/M01.mp4)
+[下载 Windows 试玩版 ZIP](https://github.com/poro1205/EryuGame/raw/refs/heads/godot-v6.0/downloads/Wisteria-Godot6-Win64.zip) · [操作说明](docs/打开试玩版.txt) · [下载工程和全部素材 ZIP](https://github.com/poro1205/EryuGame/raw/refs/heads/godot-v6.0/downloads/Wisteria-Godot6-Source.zip) · [测试报告与已知问题](docs/TESTING.md) · [M01 实机镜头](evidence/M01.mp4)
 
 **解压整个 ZIP，双击 Wisteria.exe。** 同目录的 Wisteria.pck 是游戏数据，请一起保留。试玩不需要安装 Unity 或 Godot。工程位于新的 `godot-v6.0` 分支，原 `master`、`v5.1`、`v6.0` 各自保留。
 
@@ -52,3 +52,9 @@ python3 tools/package.py build
 [林间初版截图](evidence/FirstLight.png) 来自 Godot 4.8 Forward+ 实际运行。以它为基础调整了火把强度、苔藓、魔法石和阴影精度。使用 Godot 命令行参数 `-- tour` 可观看场景镜头。
 
 [连续实机镜头 M01](evidence/M01.mp4) 使用 1600×900 Forward+ 和固定 24 fps 取帧，全长 7.25 秒。由 Godot Movie Maker 写出并编码为 H.264。该取帧速度与硬件实时帧率无关。
+
+## M02 至 M06 验收资料
+
+[八方向移动实录](evidence/Traversal.mp4) 来自 Godot 4.8 的实际关卡。自动按下 WASD 和 Shift，在即时战斗中经过草地和石板路。共采集八个方向、15.07 米的行走和奔跑。该录像使用 Linux 版 Godot，窗口设置 1280×720，Movie Maker 按工程基准输出 1600×900。
+
+[地图窗口截图](evidence/Map-Wine.png) · [角色与技能原图](game/art) · [测试和已知问题](docs/TESTING.md) · [文件校验码](downloads/SHA256SUMS.txt)

@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 1600×900 @ 24 FPS...
+Path 15.07 metres, 8 directions sampled
+--------------------------------------------------------------------------------
+Done recording movie at path: /tmp/raw6g/Traversal.avi
+161 frames at 24 FPS (movie length: 00:00:06:17), recorded in 00:01:47 (5% of real-time speed).
+CPU render time: 0.32 seconds (average: 2.01 ms/frame)
+GPU render time: 76.76 seconds (average: 476.77 ms/frame)
+Encoding time: 7.66 seconds (average: 47.57 ms/frame)
+--------------------------------------------------------------------------------

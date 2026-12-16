@@ -1,1 +1,2 @@
+0b112d9a4879b1a8ceccfe42c328e0c92e775443fbf6ef263e6cadfacf7cf63c  downloads/Wisteria-Godot6-Source.zip
 32ec5863c1fb120e844f54c7a4540faac72145409fcd85c5c1b6af2b3b47b6f3  downloads/Wisteria-Godot6-Win64.zip
