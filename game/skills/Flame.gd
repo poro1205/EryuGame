@@ -11,26 +11,16 @@ var sprites=[]
 var cursor=0
 var light: OmniLight3D
 var sparks: GPUParticles3D
+var gl_embers
 var rng=RandomNumberGenerator.new()
 func prepare(field):
 	for key in GRIDS:sheets[key]=load("res://art/"+key+".png")
 	for i in 24:reserve()
 	light=field.hero_light
-	sparks=GPUParticles3D.new()
-	sparks.amount=288
-	sparks.lifetime=.51
-	sparks.emitting=false
-	sparks.visibility_aabb=AABB(Vector3(-12,-1,-11),Vector3(24,9,21))
-	var mat=ParticleProcessMaterial.new()
-	mat.gravity=Vector3(0,-7.3,0)
-	mat.damping_min=.35
-	mat.damping_max=1.7
 	var grad=GradientTexture1D.new()
 	grad.gradient=Gradient.new()
 	grad.gradient.colors=PackedColorArray([Color(1.8,1.55,1.),Color(1.7,.71,.43,.9),Color(1.4,.24,.06,0.)])
 	grad.gradient.offsets=PackedFloat32Array([0.,.5,1.])
-	mat.color_ramp=grad
-	sparks.process_material=mat
 	var quad=QuadMesh.new()
 	quad.size=Vector2(.049,.092)
 	var m=StandardMaterial3D.new()
@@ -41,9 +31,31 @@ func prepare(field):
 	m.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
 	m.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
 	quad.material=m
+	if RenderingServer.get_current_rendering_method()=="gl_compatibility":
+		gl_embers=preload("res://skills/GlEmbers.gd").new()
+		gl_embers.prepare(quad,grad.gradient)
+		add_child(gl_embers)
+		return
+	sparks=GPUParticles3D.new()
+	sparks.amount=288
+	sparks.lifetime=.51
+	sparks.emitting=false
+	sparks.visibility_aabb=AABB(Vector3(-12,-1,-11),Vector3(24,9,21))
+	var mat=ParticleProcessMaterial.new()
+	mat.gravity=Vector3(0,-7.3,0)
+	mat.damping_min=.35
+	mat.damping_max=1.7
+	mat.color_ramp=grad
+	sparks.process_material=mat
 	sparks.draw_pass_1=quad
 	sparks.cast_shadow=0
 	add_child(sparks)
+
+func clear_particles():
+	if gl_embers:gl_embers.clear()
+	else:
+		sparks.restart()
+		sparks.emitting=false
 
 func reserve():
 	var s=Sprite3D.new()
@@ -80,6 +92,9 @@ func glint(p,v):
 		light.light_energy=v
 
 func particle(p,v,c):
+	if gl_embers:
+		gl_embers.push(p,v,c)
+		return
 	sparks.emit_particle(Transform3D(Basis.IDENTITY,p),v,c,Color.WHITE,GPUParticles3D.EMIT_FLAG_POSITION|GPUParticles3D.EMIT_FLAG_VELOCITY|GPUParticles3D.EMIT_FLAG_COLOR)
 
 func burst(p,count,speed,c=Color(1.,.8,.24)):
@@ -144,4 +159,5 @@ func show_battle(b):
 				cel("ignite",k,Field.point(f.pos+f.dir*k,.57+.53*sin(PI*k)),UPRIGHT,.41,Color(1.68,.41,1.89))
 			"heal","vanish":
 				if f.fresh:burst(p,32,2.07,Color(.2,1.8,.71) if f.kind=="heal" else Color(.6,.45,2.))
+		f.fresh=false
 	for i in range(cursor,sprites.size()):sprites[i].visible=false

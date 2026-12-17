@@ -28,8 +28,6 @@ func advance(game):
 		b.spawn(2,1.47 if shot==0 else 2.07,-.11)
 		b.spawn(3,2.56 if shot==2 else 1.27,1.34 if shot==2 else 2.12)
 		if shot==1:b.spawn(2,.91,-2.67)
-		game.flame.sparks.restart()
-		game.flame.sparks.emitting=false
 	if local==roundi(fps*19./60.):
 		if !game.sim.cast(shot,Vector2(2.3,-.03)):failed=true
 	game.sim.step(1./fps)

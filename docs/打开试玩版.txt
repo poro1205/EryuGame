@@ -31,6 +31,6 @@ R    重开战斗
 运行期间保持窗口可见，请不要手动操作。日志保存在程序旁的 checks.txt 和 performance.txt。
 两次检查结束后程序会自动退出。测试窗口需能写入所在文件夹。
 
-本发布包通过 Linux 上的 Wine 兼容层运行。尚未在原生 Windows 电脑上验证，
-也尚未确认目标显卡能否达到 60 FPS。游戏目前没有音频、存档或剧情任务。
+分支附 Windows Server 2025 自动检查与 Wine 测试。尚未确认 Windows 10/11 硬件显卡能否达到 60 FPS。
+游戏目前没有音频、存档或剧情任务。
 已知问题和实机录屏请见 https://github.com/poro1205/EryuGame/tree/godot-v6.0

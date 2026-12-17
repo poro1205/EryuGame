@@ -15,7 +15,8 @@ Write-Output ([System.Environment]::OSVersion.VersionString)
 function Invoke-WisteriaTest {
     param([string]$Name,[string]$Options,[string]$Mode,[string]$Expect)
     $LogFile = Join-Path $Logs "$Name.txt"
-    $Arguments = "--audio-driver Dummy --disable-vsync --fixed-fps 60 --log-file `"$LogFile`" $Options -- $Mode"
+    $Clock = if ($Mode -eq 'performance') { '' } else { '--fixed-fps 60' }
+    $Arguments = "--audio-driver Dummy --disable-vsync $Clock --log-file `"$LogFile`" $Options -- $Mode"
     $Process = Start-Process -FilePath $Player -ArgumentList $Arguments -WorkingDirectory (Split-Path $Player) -PassThru
     if (!$Process.WaitForExit(150000)) {
         $Process.Kill()
@@ -24,6 +25,10 @@ function Invoke-WisteriaTest {
     if (!(Test-Path $LogFile)) {throw "No log in $Name"}
     $Text = Get-Content -Raw $LogFile
     Write-Host $Text
+    if ($env:GITHUB_ACTIONS) {
+        $Summary = ($Text -split '\r?\n' | Where-Object { $_ -match '^(PROBE|PERFORMANCE|PLAYER|CAPTURE|Shot )' }) -join ' / '
+        Write-Host "::notice title=${Name}::$Summary"
+    }
     if ($Process.ExitCode -ne 0 -or !$Text.Contains($Expect) -or $Text.Contains('SCRIPT ERROR')) {
         throw "Failed $Name, code $($Process.ExitCode)"
     }
@@ -41,10 +46,25 @@ try {
         Write-Host 'Using software Vulkan from the hosted Windows image'
     }
     Invoke-WisteriaTest 'window' '--resolution 1280x720 --rendering-driver vulkan' 'controls' 'PLAYER 26 checks, 0 failures'
+    Add-Type -AssemblyName System.Drawing
     foreach ($capture in @('Field.png','Route.png')) {
         $path = Join-Path $env:APPDATA "Godot/app_userdata/Wisteria Fantasy ARPG/$capture"
         Copy-Item -LiteralPath $path -Destination $Logs
+        $img = [System.Drawing.Bitmap]::new($path)
+        try {
+            $palette = [System.Collections.Generic.HashSet[int]]::new()
+            for ($x=0; $x -lt $img.Width; $x+=13) {
+                for ($y=0; $y -lt $img.Height; $y+=13) {
+                    [void]$palette.Add($img.GetPixel($x,$y).ToArgb())
+                }
+            }
+            if ($palette.Count -lt 256) {throw "Blank frame in $capture"}
+            $result = "$capture $($img.Width)x$($img.Height), $($palette.Count) sampled colors"
+            Write-Output $result
+            if ($env:GITHUB_ACTIONS) {Write-Host "::notice title=Framebuffer::$result"}
+        } finally { $img.Dispose() }
     }
+    Invoke-WisteriaTest 'realtime' '--resolution 1600x900 --rendering-driver vulkan' 'performance' 'PERFORMANCE '
 } finally {
     $env:VK_DRIVER_FILES = $oldDriver
 }

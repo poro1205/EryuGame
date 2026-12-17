@@ -47,7 +47,9 @@ func _ready():
 		probe.begin(self,"performance" in args)
 
 func reset(full=true):
-	if sim:sim.dispose()
+	if sim:
+		sim.dispose()
+		flame.clear_particles()
 	panel=-1
 	held=false
 	sim=Battle.new(field,db,full)
