@@ -1,0 +1,30 @@
+name: Wisteria Win64 release checks
+on:
+  push:
+    branches: [godot-v6.0]
+    paths:
+      - downloads/Wisteria-Godot6-Win64.zip
+      - tools/WindowsSmoke.ps1
+      - .github/workflows/godot-win64.yml
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            downloads
+            tools
+      - name: Run controls, combat and graphics checks
+        shell: pwsh
+        run: ./tools/WindowsSmoke.ps1 -OutDir (Join-Path $env:RUNNER_TEMP 'WisteriaRun')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: windows-player-proof
+          path: ${{ runner.temp }}/WisteriaRun/logs/
+          retention-days: 7
