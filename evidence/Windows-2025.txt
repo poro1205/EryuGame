@@ -1,0 +1,9 @@
+https://github.com/poro1205/EryuGame/actions/runs/49962159789
+f1f6b990b9cb28a7c5f5cb77ce2055b0d5eda7fe success 2026-12-17T02:48:10Z
+316aa4ec61e0fba3c7d7bde8bf36e1b23f5605d94bf3bfe9116d6273ab4cc73c  downloads/Wisteria-Godot6-Win64.zip
+controls  PROBE Windows 4.8-stable (official) forward_plus (64, 64)  / PLAYER 24 checks, 0 failures
+combat  Shot 0: 1 direct hits, defeats [0, 0], expected hits 1 / Shot 1: 3 direct hits, defeats [1, 1], expected hits 3 / Shot 2: 2 direct hits, defeats [1, 1], expected hits 2 / CAPTURE PASS, 432 frames
+window  PROBE Windows 4.8-stable (official) forward_plus (1028, 720) Microsoft Basic Render Driver / PLAYER 26 checks, 0 failures
+Framebuffer  Field.png 1028x578, 3449 sampled colors
+Framebuffer  Route.png 1028x578, 3103 sampled colors
+realtime  PROBE Windows 4.8-stable (official) forward_plus (1028, 749) Microsoft Basic Render Driver / PERFORMANCE 48 frames, 16.56 seconds, 2.90 FPS, 344.11 ms median, 352.63 ms p95, 9 casts incl warmup

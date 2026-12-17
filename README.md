@@ -10,7 +10,7 @@
 
 [**播放或下载 7.2 秒连续战斗视频**](https://github.com/poro1205/EryuGame/raw/refs/heads/godot-v6.0/evidence/Combat.mp4) · [八方向移动](https://github.com/poro1205/EryuGame/raw/refs/heads/godot-v6.0/evidence/Traversal.mp4) · [录制日志](evidence/Win64-Combat.txt)
 
-视频直接来自 ZIP 内同一份 Win64 程序在 Wine 中的 Godot Movie Maker 输出。1600×900、每秒 60 个固定时间步。每段使用独立预设站位和一次自动施法，敌人移动、协攻、伤害、受击与死亡均由游戏计算。原始视频有 433 帧，去掉结束检查的最后一帧，保留 432 帧。耗时 4 分 51 秒生成，不代表游戏可以实时运行在 60 FPS。
+视频直接来自 ZIP 内同一份 Win64 程序在 Wine 中的 Godot Movie Maker 输出。1600×900、每秒 60 个固定时间步。每段使用独立预设站位和一次自动施法，敌人移动、协攻、伤害、受击与死亡均由游戏计算。原始视频有 433 帧，去掉结束检查的最后一帧，保留 432 帧。录制耗时见日志，实际运行帧率另行测量。
 
 | 片段 | 起点 | 直接命中数 | 查看单帧 |
 |---|---:|---:|---|
@@ -24,7 +24,9 @@
 
 ## 运行状态
 
-Win64 发布程序已在 Linux + Wine 10 上以 1600×900 运行，另以 Linux 原生发布程序验证 1280×720 的适配。图形窗口检查两边各通过 26 项。**尚未在原生 Windows 电脑验证。** 本机无硬件 GPU，使用 llvmpipe。Win64 在 Wine 下平均 2.84 FPS，Linux 版平均 2.26 FPS，均未达到 60 FPS 目标。固定步长录像与性能测试分开进行。
+[Windows Server 2025 自动检查](https://github.com/poro1205/EryuGame/actions/runs/49962159789) 解压并运行了本页的 Win64 发布包。图形窗口 26 项、无窗口操作 24 项和 432 步战斗回放均通过。另在 Wine 10 下检查了 Forward+ 和 OpenGL 兼容模式。显卡驱动不支持默认渲染时可双击包内的 `Compatibility.cmd`。
+
+**尚未通过 1600×900、60 FPS 的性能验收。** Windows 云端使用 Microsoft Basic Render Driver，窗口受限于虚拟桌面，实测平均 2.90 FPS。在 Linux 云机上以 1600×900 通过 Wine 启动 Win64 包，平均 3.55 FPS。所有这些设备都用 CPU 渲染。Windows 10/11 硬件显卡的表现仍待检验。可双击 `Verify.cmd` 在本地测量并将结果保存到游戏目录。
 
 ## 操作
 
@@ -69,6 +71,6 @@ python3 tools/package.py build
 
 ## M02 至 M06 验收资料
 
-[八方向移动实录](evidence/Traversal.mp4) 来自 Godot 4.8 的实际关卡。自动按下 WASD 和 Shift，在即时战斗中经过草地和石板路。共采集八个方向、15.07 米的行走和奔跑。该录像使用 Linux 版 Godot，窗口设置 1280×720，Movie Maker 按工程基准输出 1600×900。
+[八方向移动实录](evidence/Traversal.mp4) 来自 Godot 4.8 的实际关卡。自动按下 WASD 和 Shift，在即时战斗中经过草地和石板路。共采集八个方向、15.07 米的行走和奔跑。此片在修正命中火星前使用 Linux 版 Godot 录制，窗口设置 1280×720，Movie Maker 按工程基准输出 1600×900。
 
 [地图窗口截图](evidence/Map-Wine.png) · [角色与技能原图](game/art) · [测试和已知问题](docs/TESTING.md) · [文件校验码](downloads/SHA256SUMS.txt)

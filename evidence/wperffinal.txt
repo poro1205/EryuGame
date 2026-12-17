@@ -6,4 +6,4 @@ Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 25
 WARNING: Failed to get SDR white level for adapterId: 0x00000000000003F4, id: 0
    at: _get_sdr_white_level_for_hmonitor (platform/windows/display_server_windows.cpp:1821)
 PROBE Windows 4.8-stable (official) forward_plus (1600, 900) llvmpipe (LLVM 19.1.7, 256 bits)
-PERFORMANCE 48 frames, 16.89 seconds, 2.84 FPS, 338.13 ms median, 489.70 ms p95, 9 casts incl warmup
+PERFORMANCE 54 frames, 15.21 seconds, 3.55 FPS, 276.91 ms median, 344.20 ms p95, 10 casts incl warmup
